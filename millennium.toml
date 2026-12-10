@@ -1,0 +1,32 @@
+[plugin]
+id = "com.mauro.steampesos"
+name = "Steam en Pesos"
+version = "1.0.0"
+author = "Mauro"
+description = "Muestra el precio en pesos argentinos (con IVA y extras) debajo de cada precio en USD, y el total de tu lista de deseados."
+
+[assets]
+resources = ["resources/**/*"]
+
+[backend]
+entry = "backend/main.lua"
+sources = ["backend/**/*.lua"]
+
+[frontend]
+entry = "frontend/index.tsx"
+
+[webkit]
+entry = "webview/preload.ts"
+
+[compiler]
+# "auto" detecta tu instalación de Millennium e instala el plugin ahí
+output_path = "auto"
+
+[dev]
+auto_restart = true
+reload_steamui_when = "both"
+
+[logger]
+backend_prefix  = "BCK"
+frontend_prefix = "FRT"
+webview_prefix  = "WEB"

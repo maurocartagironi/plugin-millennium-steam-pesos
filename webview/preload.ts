@@ -49,6 +49,7 @@ function toArsIibb(usd: number, p: Pricing) {
 }
 
 const arsFmt = new Intl.NumberFormat('es-AR', { style: 'currency', currency: 'ARS', maximumFractionDigits: 0 });
+const rateFmt = new Intl.NumberFormat('es-AR', { maximumFractionDigits: 2 });
 const usdFmt = new Intl.NumberFormat('es-AR', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
 
 /* ---------- 1. Precios en pesos ---------- */
@@ -137,7 +138,7 @@ function breakdownHtml(usd: number, p: Pricing) {
 	const fecha = p.source.startsWith('oficial ') ? new Date(p.source.slice(8)).toLocaleDateString('es-AR') : '';
 	return [
 		row('Precio en Steam', `US$ ${usdFmt.format(usd)}`),
-		row(`× Dólar oficial ($${p.rate})`, arsFmt.format(base)),
+		row(`× Dólar oficial ($ ${rateFmt.format(p.rate)})`, arsFmt.format(base)),
 		row(`+ IVA servicios digitales (${p.iva}%)`, arsFmt.format(iva)),
 		row('Total con IVA', arsFmt.format(base + iva), 'total'),
 		p.extra
@@ -329,7 +330,7 @@ async function showWishlistTotal() {
 		${hwNames.length ? section('Total de toda la lista', `${count + hwNames.length} artículos con precio`, allUsd, true) : ''}
 		<div class="muted">
 			${noPrice ? `${noPrice} sin precio (gratis, sin lanzar o no disponibles en tu región)<br>` : ''}
-			Dólar $${pricing.rate} · IVA ${pricing.iva}%${pricing.extra ? ` · IIBB ${pricing.extra}%` : ''}
+			Dólar $ ${rateFmt.format(pricing.rate)} · IVA ${pricing.iva}%${pricing.extra ? ` · IIBB ${pricing.extra}%` : ''}
 		</div>
 	`);
 }

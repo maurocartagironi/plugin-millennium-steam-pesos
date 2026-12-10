@@ -38,7 +38,7 @@ bun run build
 
 ## Plugin relacionado
 
-[Total de Deseados](https://github.com/maurocartagironi/plugin-millennium-favs-total-amount) suma el costo de toda tu lista de deseados, con el mismo cálculo.
+[Wishlist Total](https://github.com/maurocartagironi/plugin-millennium-favs-total-amount) suma el costo de toda tu lista de deseados. Si tenés los dos instalados, Steam en Pesos también muestra los pesos debajo de cada monto de ese panel.
 
 ## Desarrollo con IA
 

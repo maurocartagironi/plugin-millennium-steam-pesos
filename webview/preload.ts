@@ -61,7 +61,7 @@ function annotate(root: ParentNode) {
 		acceptNode(node) {
 			const parent = node.parentElement;
 			if (!parent) return NodeFilter.FILTER_REJECT;
-			// [data-no-ars]: zonas de otros plugins (por ejemplo el total de deseados) que no hay que convertir
+			// [data-no-ars]: zonas de otros plugins que piden no ser convertidas
 			if (parent.closest(`.${TAG_CLASS}, #${TIP_ID}, [data-no-ars], script, style, input, textarea`)) return NodeFilter.FILTER_REJECT;
 			const text = node.textContent?.trim() ?? '';
 			if (text.length < 2 || text.length > 20) return NodeFilter.FILTER_REJECT;

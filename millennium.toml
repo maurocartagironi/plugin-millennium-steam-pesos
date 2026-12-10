@@ -3,7 +3,7 @@ id = "com.mauro.steampesos"
 name = "Steam en Pesos"
 version = "1.0.0"
 author = "Mauro"
-description = "Muestra el precio en pesos argentinos (con IVA y extras) debajo de cada precio en USD, y el total de tu lista de deseados."
+description = "Muestra debajo de cada precio en USD de la tienda de Steam el equivalente en pesos argentinos con IVA e Ingresos Brutos, con el desglose del cálculo."
 
 [assets]
 resources = ["resources/**/*"]
@@ -21,6 +21,7 @@ entry = "webview/preload.ts"
 [compiler]
 # "auto" detecta tu instalación de Millennium e instala el plugin ahí
 output_path = "auto"
+starlight_version = "1.1.7"
 
 [dev]
 auto_restart = true

@@ -1,39 +1,49 @@
-# Steam en Pesos — plugin de Millennium
+# Steam en Pesos
 
-- Debajo de cada precio en USD de la tienda muestra el equivalente en pesos (dólar oficial + IVA 21%) y, más chico, el total sumando Ingresos Brutos (2% en CABA / Prov. Buenos Aires, configurable).
-- Al pasar el mouse por el precio en pesos aparece un tooltip con el desglose.
-- En tu lista de deseados aparece un panel con el total de juegos y DLCs, el resto de la lista (hardware, etc.) y el total general. Los artículos sin precio en Argentina quedan fuera.
+Plugin de [Millennium](https://steambrew.app/) que muestra, debajo de cada precio en dólares de la tienda de Steam, cuánto vas a pagar en pesos argentinos.
 
-## Requisitos
+- Debajo de cada precio en USD aparece el equivalente en pesos con IVA.
+- Más chico, el total sumando también Ingresos Brutos (2% en CABA y Provincia de Buenos Aires, configurable).
+- Al pasar el mouse por el precio en pesos se ve el desglose: dólar oficial, IVA, Ingresos Brutos y total.
 
-- Millennium actualizado (versión con plugins en Lua, v3.4.0 o superior).
-- [Bun](https://bun.com/): `powershell -c "irm bun.sh/install.ps1 | iex"`
+Los precios tachados (originales de una oferta) no se convierten.
 
-## Instalar
+## Cómo calcula
+
+```
+pesos     = USD × dólar oficial × (1 + IVA%)
+con IIBB  = USD × dólar oficial × (1 + IVA% + IIBB%)
+```
+
+- La cotización es el dólar oficial vendedor de [dolarapi.com](https://dolarapi.com), guardada en memoria durante 30 minutos.
+- Desde abril de 2025, las compras en Steam con tarjeta argentina pagan IVA del 21% (sin la percepción del 30%). Algunas provincias cobran además Ingresos Brutos.
+- El banco convierte con su propia cotización al cierre del resumen, así que el monto final puede variar un poco. Tomalo como una estimación.
+
+## Ajustes
+
+En Millennium → Plugins → Steam en Pesos:
+
+- **IVA (%)**: 21 por defecto.
+- **Ingresos Brutos (%)**: 2 por defecto. Con 0 se oculta el renglón.
+- **Cotización manual**: con 0 usa el dólar oficial automático.
+
+## Compilar desde el código
 
 ```bash
 bun install
 bun run build
 ```
 
-`starlight` detecta Millennium y deja el plugin instalado. Después:
-Steam → Millennium → Plugins → activar **Steam en Pesos** → reiniciar Steam.
+`starlight` detecta la instalación de Millennium y deja el plugin instalado.
 
-Para desarrollar con recarga automática: `bun run dev`.
+## Plugin relacionado
 
-## Cómo calcula
+[Total de Deseados](https://github.com/maurocartagironi/plugin-millennium-favs-total-amount) suma el costo de toda tu lista de deseados, con el mismo cálculo.
 
-`pesos = USD × dólar oficial (venta, dolarapi.com) × (1 + IVA%)`
+## Desarrollo con IA
 
-`con IIBB = USD × dólar oficial × (1 + IVA% + IIBB%)`
+Este plugin se desarrolló con la ayuda de Claude (Anthropic).
 
-- Desde abril de 2025 Steam no tiene la percepción del 30%; queda el IVA del 21%.
-- Ingresos Brutos se ajusta en los ajustes del plugin (0 para ocultar el renglón).
-- La cotización se cachea 30 minutos. Podés fijar una manual en los ajustes.
-- El banco convierte con el dólar del día anterior al cierre del resumen, así que el monto final puede variar un poco.
+## Licencia
 
-## Estructura
-
-- `backend/rpc_functions.lua`: cotización (dolarapi) y ajustes.
-- `webview/preload.ts`: se inyecta en la tienda; agrega los precios en pesos y el panel de deseados.
-- `frontend/index.tsx`: pantalla de ajustes dentro de Millennium.
+[MIT](LICENSE)
